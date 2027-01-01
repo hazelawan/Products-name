@@ -36,6 +36,11 @@ jobs:
             npx cap add android
           fi
 
+      - name: Generate app icon
+        run: |
+          base64 -d resources/icon.png.b64 > resources/icon.png
+          npx capacitor-assets generate --android
+
       - name: Sync Capacitor
         run: npx cap sync
 
